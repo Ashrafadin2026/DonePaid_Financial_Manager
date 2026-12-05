@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DonePaid — Personal finance tracker for 3 saving accounts, e-wallet balance, and daily expenses." />
+  <title>DonePaid | Sign In</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --emerald: #10b981;
+      --emerald-deep: #059669;
+      --amber: #f59e0b;
+      --amber-bright: #fde047;
+      --bg-dark: #070c12;
+      --bg-lit: #0e1923;
+      --card-surface: rgba(14, 25, 36, 0.86);
+      --line-soft: rgba(255, 255, 255, 0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+  
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-dark);
+      color: #e6edf3;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.6s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body[data-on="true"] {
+      background-color: var(--bg-lit);
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .amount-num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .dp-nav,
+    .dp-footer {
+      background: rgba(6, 10, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-color: var(--line-soft) !important;
+      z-index: 20;
+    }
+
+.dp-brand-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+  line-height: 1;
+}
+
+.dp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  text-decoration: none;
+  position: relative;
+  z-index: 20;
+  max-width: 100%;
+}
+
+.dp-brand-tagline {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: #F3F5F8;
+  line-height: 1.25;
+}
+
+@media (max-width: 575.98px) {
+  .dp-brand {
+    align-items: center !important;
+  }
+
+  .dp-brand-tagline {
+    display: inline-block !important;
+    font-size: 0.7rem;
+    max-width: 1oopx;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+
+.dp-logo-img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.lamp-glow {
+  position: fixed;
+  top: 14%;
+  left: 22%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.16) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+    #moteCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    body[data-on="true"] #moteCanvas {
+      opacity: 0.9;
+    }
+
+    .auth-main {
+      position: relative;
+      z-index: 5;
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      padding: 2.5rem 0;
+    }
+
+    .lamp-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+
+    .lamp {
+      position: relative;
+      width: 240px;
+      height: 290px;
+      cursor: pointer;
+    }
+
+    .lamp-base {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 132px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #475569 0%, #1e293b 60%, #0f172a 100%);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .lamp-arm-lower {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      width: 9px;
+      height: 108px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #64748b, #334155, #1e293b);
+      transform: translateX(-6px) rotate(14deg);
+      transform-origin: bottom center;
+    }
+
+    .lamp-joint {
+      position: absolute;
+      bottom: 114px;
+      left: 50%;
+      transform: translateX(14px);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #94a3b8, #1e293b);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      z-index: 3;
+    }
+
+    .lamp-arm-upper {
+      position: absolute;
+      bottom: 122px;
+      left: 50%;
+      width: 8px;
+      height: 92px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #64748b, #334155, #1e293b);
+      transform: translateX(18px) rotate(-35deg);
+      transform-origin: bottom center;
+    }
+
+    .lamp-head {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-22%) rotate(58deg);
+      transform-origin: 30% 25%;
+      width: 132px;
+      height: 74px;
+    }
+
+    .lamp-shade {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 132px;
+      height: 56px;
+      border-radius: 68px 68px 16px 16px;
+      background: linear-gradient(180deg, #334155 0%, #1e293b 70%, #0f172a 100%);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+      z-index: 2;
+      transition: box-shadow 0.45s ease;
+    }
+
+    .lamp-shade::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      height: 7px;
+      border-radius: 0 0 14px 14px;
+      background: #090d16;
+      transition: background-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    body[data-on="true"] .lamp-shade {
+      box-shadow: 0 8px 34px rgba(250, 204, 21, 0.4);
+    }
+
+    body[data-on="true"] .lamp-shade::after {
+      background: var(--amber-bright);
+      box-shadow: 0 10px 28px 6px rgba(250, 204, 21, 0.72);
+    }
+
+    .lamp-bulb {
+      position: absolute;
+      top: 44px;
+      left: 49px;
+      width: 34px;
+      height: 22px;
+      border-radius: 0 0 22px 22px;
+      background: #475569;
+      z-index: 1;
+      transition: background-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    body[data-on="true"] .lamp-bulb {
+      background: #fef9c3;
+      box-shadow: 0 16px 48px 16px rgba(253, 224, 71, 0.65);
+    }
+
+    .pull-cord {
+    position: relative;
+    top: 108px;
+    left: 62px;
+    width: 26px;
+    height: 120px;
+    padding: 16px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+    }
+
+    .pull-cord::before {
+  content: "";
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(180deg, #64748b, #cbd5e1);
+  transition: height 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+    .pull-cord::after {
+      content: "";
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #88A096, var(--emerald-deep));
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.65);
+    }
+
+    .pull-cord.pulled::before {
+      height: 120px;
+    }
+
+    .lamp-status {
+      margin-top: 0.9rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-soft);
+      color: #cbd5e1;
+      transition: all 0.35s ease;
+    }
+
+    body[data-on="true"] .lamp-status {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .dp-card {
+      background: var(--card-surface);
+      border: 1px solid var(--line-soft);
+      border-radius: 1.25rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    body[data-on="false"] .dp-card {
+      opacity: 0.55;
+      transform: translateY(8px);
+    }
+
+    body[data-on="true"] .dp-card {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 36px rgba(16, 185, 129, 0.12);
+    }
+
+    .dp-input {
+      background-color: rgba(7, 13, 20, 0.88) !important;
+      border: 1px solid rgba(148, 163, 184, 0.22) !important;
+      color: #e6edf3 !important;
+      border-radius: 0.75rem !important;
+      padding: 0.65rem 0.85rem !important;
+    }
+
+    .dp-input:focus {
+      border-color: var(--emerald) !important;
+      box-shadow: 0 0 0 0.22rem rgba(16, 185, 129, 0.2) !important;
+    }
+
+    .dp-input::placeholder {
+      color: #64748b;
+    }
+
+    .demo-panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0.85rem;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #34d399, var(--emerald-deep));
+      border: 0;
+      color: #04130d;
+      font-weight: 700;
+      border-radius: 0.75rem;
+      padding: 0.72rem 1rem;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      color: #04130d;
+  }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border-radius: 0.85rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-soft);
+  }
+
+    .auth-tab-btn {
+      border: 0;
+      border-radius: 0.65rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: transparent;
+      color: #94a3b8;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #a7f3d0;
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+.brand-done {
+  color: #f8fafc;
+}
+
+.brand-paid {
+  color: #10b981; /* atau guna var(--emerald) */
+}
+
+</style>
+</head>
+<body data-on="false" class="d-flex flex-column min-vh-100">
+
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <canvas id="moteCanvas" aria-hidden="true"></canvas>
+
+  <a class="navbar-brand dp-brand d-inline-flex flex-wrap align-items-baseline gap-2 py-0">
+  <img src="logo.png" alt="DonePaid" class="dp-logo-img align-self-center" />
+  <span class="dp-brand-title">
+  <span class="brand-done">Done</span><span class="brand-paid">Paid</span>
+</span>
+  <span class="text-secondary opacity-50">|</span>
+  <span class="dp-brand-tagline">Digital Financial Manager</span>
+  </a>
+
+
+  <main class="auth-main">
+    <div class="container">
+      <div class="row align-items-start justify-content-center g-5">
+
+        <div class="col-12 col-md-5 col-lg-4">
+          <div class="lamp-stage">
+            <div class="lamp" id="lampUnit" role="group" aria-label="Interactive pull-to-light lamp">
+              <div class="lamp-base"></div>
+              <div class="lamp-arm-lower"></div>
+              <div class="lamp-joint"></div>
+              <div class="lamp-arm-upper">
+                <div class="lamp-head">
+                  <div class="lamp-bulb"></div>
+                  <div class="lamp-shade"></div>
+                </div>
+              </div>
+              <button type="button" id="cordBtn" class="pull-cord" aria-label="Pull cord to switch lamp" title="Pull cord"></button>
+            </div>
+            <div id="lampCaption" class="lamp-status">Pull the cord to turn on light</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-7 col-lg-5">
+          <div class="card dp-card text-light">
+            <div class="card-body p-4 p-sm-5">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge rounded-pill text-bg-dark border border-success-subtle text-success small">Personal Finance</span>
+              </div>
+              <h1 class="h3 mb-1">Welcome to DonePaid</h1>
+              <p class="text-secondary small mb-4">Organize your bank savings and daily expenses in your digital Dompet</p>
+
+              <div class="auth-tabs mb-4" role="tablist">
+  <button type="button" id="tabSignIn" class="auth-tab-btn active">Sign In</button>
+  <button type="button" id="tabSignUp" class="auth-tab-btn">Sign Up</button>
+</div>
+
+<div id="authAlert" class="alert alert-danger d-none small py-2 rounded-3" role="alert"></div>
+<div id="authSuccess" class="alert alert-success d-none small py-2 rounded-3" role="alert"></div>
+
+<div id="signInSection">
+  <div class="demo-panel p-3 mb-4 d-flex justify-content-between align-items-center gap-2">
+    <div class="small lh-sm">
+      <div class="text-secondary mb-1">Demo Acoount</div>
+      <div class="text-success fw-medium">user1234@donepaid.app</div>
+      <div class="text-light">donepaid123</div>
+    </div>
+    <button type="button" id="quickFillBtn" class="btn btn-sm btn-outline-success rounded-3 px-3">
+      Auto-Fill
+    </button>
+  </div>
+<form id="dpLoginForm" novalidate>
+                  <div class="mb-3">
+                    <label for="userField" class="form-label small fw-medium text-light-emphasis">Email / Username</label>
+                    <input type="text" id="userField" name="username" autocomplete="username" class="form-control dp-input" placeholder="" required />
+                  </div>
+                  <div class="mb-4">
+                    <label for="passField" class="form-label small fw-medium text-light-emphasis">Password</label>
+                    <input type="password" id="passField" name="password" autocomplete="current-password" class="form-control dp-input" placeholder="" required />
+                  </div>
+                  <div class="d-flex justify-content-end mb-3">
+                    <button type="button" id="openForgotBtn" class="btn btn-link text-success text-decoration-none p-0 small">
+                      Forgot password?
+                    </button>
+                  </div>
+                  <button type="submit" class="btn btn-emerald w-100">Sign In</button>
+                </form>
+              </div>
+
+              <div id="forgotSection" class="d-none">
+                <form id="dpForgotForm" novalidate>
+                  <div class="mb-3">
+                    <label for="resetEmail" class="form-label small fw-medium text-light-emphasis">Registered Email</label>
+                    <input type="email" id="resetEmail" class="form-control dp-input" placeholder="" required />
+                  </div>
+                  <div class="mb-3">
+                    <label for="resetNewPass" class="form-label small fw-medium text-light-emphasis">New Password</label>
+                    <input type="password" id="resetNewPass" class="form-control dp-input" placeholder="Min. 6 characters" required />
+                  </div>
+                  <div class="mb-4">
+                    <label for="resetConfirmPass" class="form-label small fw-medium text-light-emphasis">Confirm New Password</label>
+                    <input type="password" id="resetConfirmPass" class="form-control dp-input" placeholder="Repeat new password" required />
+                  </div>
+                  <button type="submit" class="btn btn-emerald w-100 mb-2">Update Password</button>
+                  <button type="button" id="backToSignInBtn" class="btn btn-link text-secondary text-decoration-none w-100 small">
+                    Back to Sign In
+                  </button>
+                </form>
+              </div>
+
+              <div id="signUpSection" class="d-none">
+                <form id="dpRegisterForm" novalidate>
+                  <div class="mb-3">
+                    <label for="regName" class="form-label small fw-medium text-light-emphasis">Full Name</label>
+                    <input type="text" id="regName" class="form-control dp-input" placeholder="" required />
+                  </div>
+                  <div class="mb-3">
+                    <label for="regEmail" class="form-label small fw-medium text-light-emphasis">Email Address</label>
+                    <input type="email" id="regEmail" class="form-control dp-input" placeholder="" required />
+                  </div>
+                  <div class="mb-3">
+                    <label for="regPass" class="form-label small fw-medium text-light-emphasis">Password</label>
+                    <input type="password" id="regPass" class="form-control dp-input" placeholder="Min. 6 characters" required />
+                  </div>
+                  <div class="mb-4">
+                    <label for="regConfirm" class="form-label small fw-medium text-light-emphasis">Confirm Password</label>
+                    <input type="password" id="regConfirm" class="form-control dp-input" placeholder="Repeat password" required />
+                  </div>
+                  <button type="submit" class="btn btn-emerald w-100">Create DonePaid Account</button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="dp-footer border-top text-light py-3 mt-auto">
+    <div class="container small d-flex flex-column justify-content-center align-items-center text-center gap-1">
+      <span><strong>Donepaid</strong> &copy; 2026 — By Bank Malaysia Berhad</span>
+      <span class="text-secondary opacity-75">Version 1.0.0</span>
+    </div>
+  </footer>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const cordBtn = document.getElementById("cordBtn");
+    const lampUnit = document.getElementById("lampUnit");
+    const lampCaption = document.getElementById("lampCaption");
+
+    function setLight(state) {
+      const current = document.body.getAttribute("data-on") === "true";
+      const next = typeof state === "boolean" ? state : !current;
+      document.body.setAttribute("data-on", next ? "true" : "false");
+      cordBtn.classList.add("pulled");
+      setTimeout(() => cordBtn.classList.remove("pulled"), 220);
+      lampCaption.textContent = next
+        ? "Light is ON — Ready to sign in"
+        : "Pull the cord to switch on the light";
+    }
+
+    cordBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setLight();
+    });
+
+    lampUnit.addEventListener("click", () => setLight());
+
+    document.getElementById("quickFillBtn").addEventListener("click", () => {
+      document.getElementById("userField").value = "user1234@donepaid.app";
+      document.getElementById("passField").value = "donepaid123";
+      document.getElementById("authAlert").classList.add("d-none");
+      setLight(true);
+    });
+
+    const canvas = document.getElementById("moteCanvas");
+    const ctx = canvas.getContext("2d");
+    let motes = [];
+
+    function setupMotes() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      motes = Array.from({ length: 40 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.7,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -Math.random() * 0.26 - 0.08,
+        a: Math.random() * 0.55 + 0.15
+      }));
+    }
+
+    function renderMotes() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const m of motes) {
+        m.x += m.vx;
+        m.y += m.vy;
+        if (m.y < -12) m.y = canvas.height + 12;
+        if (m.x < -12) m.x = canvas.width + 12;
+        if (m.x > canvas.width + 12) m.x = -12;
+
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253, 224, 71, ${m.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(renderMotes);
+    }
+
+    window.addEventListener("resize", setupMotes);
+    setupMotes();
+    renderMotes();
+
+    const tabSignIn = document.getElementById("tabSignIn");
+    const tabSignUp = document.getElementById("tabSignUp");
+    const signInSection = document.getElementById("signInSection");
+    const signUpSection = document.getElementById("signUpSection");
+    const authAlert = document.getElementById("authAlert");
+    const authSuccess = document.getElementById("authSuccess");
+    const forgotSection = document.getElementById("forgotSection");
+    const openForgotBtn = document.getElementById("openForgotBtn");
+    const backToSignInBtn = document.getElementById("backToSignInBtn");
+    const dpForgotForm = document.getElementById("dpForgotForm");
+
+    function switchAuthMode(mode) {
+      authAlert.classList.add("d-none");
+      authSuccess.classList.add("d-none");
+
+      const isSignIn = mode === "signin";
+      const isSignUp = mode === "signup";
+      const isForgot = mode === "forgot";
+
+      tabSignIn.classList.toggle("active", isSignIn || isForgot);
+      tabSignUp.classList.toggle("active", isSignUp);
+
+      signInSection.classList.toggle("d-none", !isSignIn);
+      signUpSection.classList.toggle("d-none", !isSignUp);
+      forgotSection.classList.toggle("d-none", !isForgot);
+    }
+
+    tabSignIn.addEventListener("click", () => switchAuthMode("signin"));
+    tabSignUp.addEventListener("click", () => switchAuthMode("signup"));
+
+    openForgotBtn.addEventListener("click", () => {
+      switchAuthMode("forgot");
+    });
+
+    backToSignInBtn.addEventListener("click", () => {
+      dpForgotForm.reset();
+      switchAuthMode("signin");
+    });
+
+    function getRegisteredUsers() {
+      try {
+        return JSON.parse(localStorage.getItem("dpRegisteredUsers")) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    dpForgotForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      authAlert.classList.add("d-none");
+      authSuccess.classList.add("d-none");
+
+      const email = document.getElementById("resetEmail").value.trim().toLowerCase();
+      const newPass = document.getElementById("resetNewPass").value;
+      const confirmPass = document.getElementById("resetConfirmPass").value;
+
+      if (!email || !newPass || !confirmPass) {
+        authAlert.textContent = "Please complete all fields to reset your password.";
+        authAlert.classList.remove("d-none");
+        return;
+      }
+
+      if (newPass.length < 6) {
+        authAlert.textContent = "New password must be at least 6 characters.";
+        authAlert.classList.remove("d-none");
+        return;
+      }
+
+      if (newPass !== confirmPass) {
+        authAlert.textContent = "New passwords do not match.";
+        authAlert.classList.remove("d-none");
+        return;
+      }
+
+      if (email === "user1234@donepaid.app") {
+        authAlert.textContent = "Demo account password cannot be changed. Use demo account to sign in.";
+        authAlert.classList.remove("d-none");
+        return;
+      }
+
+      const users = getRegisteredUsers();
+      const userIndex = users.findIndex((u) => u.email === email);
+
+      if (userIndex === -1) {
+        authAlert.textContent = "No account found with that email. Please sign up first.";
+        authAlert.classList.remove("d-none");
+        return;
+      }
+
+      users[userIndex].pass = newPass;
+      localStorage.setItem("dpRegisteredUsers", JSON.stringify(users));
+
+      dpForgotForm.reset();
+      switchAuthMode("signin");
+      document.getElementById("userField").value = email;
+      authSuccess.textContent = "Password updated! Sign in with your new password.";
+      authSuccess.classList.remove("d-none");
+    });
+
+    document.getElementById("dpRegisterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      authAlert.classList.add("d-none");
+      authSuccess.classList.add("d-none");
+
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("regPass").value;
+      const confirm = document.getElementById("regConfirm").value;
+
+      if (!name || !email || !pass || !confirm) {
+        authAlert.textContent = "Please complete all registration fields.";
+        authAlert.classList.remove("d-none");
+        return;
+      }
+
+      if (pass.length < 6) {
+        authAlert.textContent = "Password must be at least 6 characters.";
+        authAlert.classList.remove("d-none");
+        return;
+      }
+
+      if (pass !== confirm) {
+        authAlert.textContent = "Passwords do not match.";
+        authAlert.classList.remove("d-none");
+        return;
+      }
+
+      const users = getRegisteredUsers();
+      if (email === "user1234@donepaid.app" || users.some((u) => u.email === email)) {
+        authAlert.textContent = "This email is already registered. Please sign in.";
+        authAlert.classList.remove("d-none");
+        return;
+      }
+
+      users.push({ name, email, pass });
+      localStorage.setItem("dpRegisteredUsers", JSON.stringify(users));
+
+      e.target.reset();
+      switchAuthMode("signin");
+      document.getElementById("userField").value = email;
+      authSuccess.textContent = "Account created! Enter your password to sign in.";
+      authSuccess.classList.remove("d-none");
+    });
+
+    document.getElementById("dpLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      authAlert.classList.add("d-none");
+      authSuccess.classList.add("d-none");
+
+      const user = document.getElementById("userField").value.trim().toLowerCase();
+      const pass = document.getElementById("passField").value;
+
+      if (!user || !pass) {
+        authAlert.textContent = "Please fill in both email/username and password.";
+        authAlert.classList.remove("d-none");
+        return;
+      }
+
+      const users = getRegisteredUsers();
+      const matchedUser = users.find((u) => u.email === user && u.pass === pass);
+
+      if ((user === "user1234@donepaid.app" && pass === "donepaid123") || matchedUser) {
+        sessionStorage.setItem("dpUser", matchedUser ? matchedUser.name : user);
+        window.location.href = "dashboard.html";
+      } else {
+        authAlert.textContent = "Invalid credentials. Use demo account or sign up first.";
+        authAlert.classList.remove("d-none");
+      }
+    });
+  </script>
+</body>
+</html>
